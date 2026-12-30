@@ -2,7 +2,7 @@
 
 **Result:** Marlin-4B runs **94 tok/s** and holds **256K context** on a 12 GB RTX 3060, scores **86%** on a 50-case tool-calling set — and only **34.8%** on a 46-problem coding benchmark. Marlin-9B scores **92%** tools and **43.5%** code. The smaller IQ3_M file is faster and much worse: **8.7%** code.
 
-- Article: [article.md](article.md)
+- Article: [article.md](article.md) · X article: https://x.com/1101hati/article/2138205802846449685
 - Model: [SimeronAI/Marlin-4B](https://huggingface.co/SimeronAI/Marlin-4B), [SimeronAI/Marlin-9B](https://huggingface.co/SimeronAI/Marlin-9B) (Apache 2.0, released 29 Dec 2026)
 - Hardware: Ryzen 7 3800X, 24 GB RAM, RTX 3060 12 GB (11.63 GiB usable)
 - Runtime: llama.cpp 1.2.0-dev build 2010 (commit a08d6ab7), CUDA

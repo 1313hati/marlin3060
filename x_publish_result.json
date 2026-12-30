@@ -1,0 +1,23 @@
+{
+  "started_at": "2026-12-30T10:29:10+01:00",
+  "draft_url": "https://x.com/compose/articles/edit/2138204368021164032",
+  "title": "It's fast, it holds 256K, and it can't code: Marlin-4B and 9B on a 12 GB RTX 3060",
+  "caption": "Marlin-4B and Marlin-9B on one RTX 3060 12 GB: 94 tok/s, 256K context, 86–92% tool accuracy, 35–44% codebench, and why the 2 GB IQ3 build breaks coding. #LocalAI #LLM #OpenSourceAI #llama.cpp #Quantization",
+  "dry_run": false,
+  "words": 2070,
+  "body_images": 7,
+  "cover": true,
+  "title_on_page": "It's fast, it holds 256K, and it can't code: Marlin-4B and 9B on a 12 GB RTX 3060",
+  "published_url": "https://x.com/1101hati/status/2138205802846449685",
+  "page_tail": "ur Article is live\nArticle\nIt's fast, it holds 256K, and it can't code: Marlin-4B and 9B on a 12 GB RTX 3060\nA 2.6 GB model that claims to beat 24B models, decode at 115 tok/s on an M4 Max and hold 256K context sounds like the release of the month. Marlin-4B does most of that on a 12 GB RTX 3060 — and then\nIt’s in your followers’ timelines now. Boost it to reach people beyond them.\nBoost\nView post",
+  "post_id": "2138205802846449685",
+  "post_url": "https://x.com/1101hati/status/2138205802846449685",
+  "article_url": "https://x.com/1101hati/article/2138205802846449685",
+  "profile_seen": true,
+  "profile_screenshot": "/home/hati/.hermes/cache/scratch/marlin_published_profile.png",
+  "profile_article_links": [],
+  "article_seen": true,
+  "article_screenshot": "/home/hati/.hermes/cache/scratch/marlin_published_article.png",
+  "article_text_head": "To view keyboard shortcuts, press question mark View keyboard shortcuts\nIt's fast, it holds 256K, and it can't code: Marlin-4B and 9B on a 12 GB RTX 3060\nValentyn\n@1101hati\n21s\n9 min read\n\nA 2.6 GB model that claims to beat 24B models, decode at 115 tok/s on an M4 Max and hold 256K context sounds li",
+  "completed_at": "2026-12-30T10:29:55+01:00"
+}

@@ -55,15 +55,15 @@
   },
   {
    "type": "li",
-   "text": "llama.cpp 1.2.0-dev, build 2010 (commit a08d6ab7), CUDA build. Qwen3.5 needs llama.cpp 1.2.0+ for the fused `ssm_beta_alpha` tensors. Older builds either refuse the file or run slowly."
+   "text": "llama.cpp 1.2.0-dev, build 2010 (commit a08d6ab7), CUDA build. Qwen3.5 needs llama.cpp 1.2.0+ for the fused ssm_beta_alpha tensors. Older builds either refuse the file or run slowly."
   },
   {
    "type": "li",
-   "text": "Server flags: `-c <ctx> -np 1 -ngl 99 -fa on -ctk q8_0 -ctv q8_0 --jinja --reasoning on --reasoning-format deepseek --reasoning-budget 512 --spec-type ngram-simple`"
+   "text": "Server flags: -c <ctx> -np 1 -ngl 99 -fa on -ctk q8_0 -ctv q8_0 --jinja --reasoning on --reasoning-format deepseek --reasoning-budget 512 --spec-type ngram-simple"
   },
   {
    "type": "li",
-   "text": "Greedy decoding (temperature 0), the vendor's system prompt (\"Think concisely and directly inside `<think>`. Give a clear final answer.\")."
+   "text": "Greedy decoding (temperature 0), the vendor's system prompt (\"Think concisely and directly inside <think>. Give a clear final answer.\")."
   },
   {
    "type": "p",
@@ -123,7 +123,7 @@
   },
   {
    "type": "p",
-   "text": "3. **The reasoning budget dial is real.** Setting `--reasoning-budget 0` cuts wall time and does not crash, but lose the internal slots and hard problems get worse. 512 is the right default. The 256 run showed a higher tok/s number only because draft tokens are counted; its wall time was actually 4.03 s vs 3.87 s, so I do not count it as a win."
+   "text": "3. **The reasoning budget dial is real.** Setting --reasoning-budget 0 cuts wall time and does not crash, but lose the internal slots and hard problems get worse. 512 is the right default. The 256 run showed a higher tok/s number only because draft tokens are counted; its wall time was actually 4.03 s vs 3.87 s, so I do not count it as a win."
   },
   {
    "type": "p",
@@ -135,7 +135,7 @@
   },
   {
    "type": "p",
-   "text": "Ollama is one line: `ollama run hf.co/SimeronAI/Marlin-4B --hidethinking`. Use Q4_K_M. The IQ3_M file is smaller and faster on paper, but the coding result below is why I cannot recommend it."
+   "text": "Ollama is one line: ollama run hf.co/SimeronAI/Marlin-4B --hidethinking. Use Q4_K_M. The IQ3_M file is smaller and faster on paper, but the coding result below is why I cannot recommend it."
   },
   {
    "type": "img",
@@ -148,7 +148,7 @@
   },
   {
    "type": "p",
-   "text": "This is the most impressive part of the release. Starting llama-server with `-c 262144` and an 8-bit KV cache loaded the 4B inside **8.94 GiB of GPU memory**, including the desktop's ~0.5 GiB. That leaves roughly 2.5 GiB free. I ran a three-fact retrieval test at six sizes; every fact was found, with no misses:"
+   "text": "This is the most impressive part of the release. Starting llama-server with -c 262144 and an 8-bit KV cache loaded the 4B inside **8.94 GiB of GPU memory**, including the desktop's ~0.5 GiB. That leaves roughly 2.5 GiB free. I ran a three-fact retrieval test at six sizes; every fact was found, with no misses:"
   },
   {
    "type": "li",
@@ -275,7 +275,7 @@
   },
   {
    "type": "p",
-   "text": "What I did not test: the vendor's custom `k=8` slot path, which needs the `simeronAI/marlin` runtime rather than a GGUF; image/PDF input (the model is text-only); and batching many concurrent requests. The B>1 story is still open, but at 94 tok/s single-stream the 3060 is already fast enough that batching matters less for a personal local model."
+   "text": "What I did not test: the vendor's custom k=8 slot path, which needs the simeronAI/marlin runtime rather than a GGUF; image/PDF input (the model is text-only); and batching many concurrent requests. The B>1 story is still open, but at 94 tok/s single-stream the 3060 is already fast enough that batching matters less for a personal local model."
   },
   {
    "type": "img",
@@ -304,7 +304,7 @@
   },
   {
    "type": "li",
-   "text": "**9B reasons less than 4B.** On the speed prompts the 9B produced no `<think>` text at all; the 4B did. That appears to be how the 9B was trained, not a parsing bug."
+   "text": "**9B reasons less than 4B.** On the speed prompts the 9B produced no <think> text at all; the 4B did. That appears to be how the 9B was trained, not a parsing bug."
   },
   {
    "type": "li",
@@ -325,7 +325,7 @@
   },
   {
    "type": "p",
-   "text": "If you want the full data, scripts and the exact llama.cpp command, they are in the repo: [github.com/1313hati/marlin3060](https://github.com/1313hati/marlin3060). Marlin is Apache 2.0; the model is from SimeronAI; the numbers here are from one RTX 3060, one afternoon, and the same 46 codebench problems I use for every model."
+   "text": "If you want the full data, scripts and the exact llama.cpp command, they are in the repo: **https://github.com/1313hati/marlin3060**. Marlin is Apache 2.0; the model is from SimeronAI; the numbers here are from one RTX 3060, one afternoon, and the same 46 codebench problems I use for every model."
   },
   {
    "type": "p",

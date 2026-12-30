@@ -25,9 +25,9 @@ The vendor numbers are strong: 4B at 66.0% on a six-exam average (64.8% with the
 ## Test machine and the exact stack
 
 - Ryzen 7 3800X, 8 cores / 16 threads, 24 GB RAM (three 8 GB sticks), RTX 3060 12 GB (11.63 GiB usable), Linux.
-- llama.cpp 1.2.0-dev, build 2010 (commit a08d6ab7), CUDA build. Qwen3.5 needs llama.cpp 1.2.0+ for the fused `ssm_beta_alpha` tensors. Older builds either refuse the file or run slowly.
-- Server flags: `-c <ctx> -np 1 -ngl 99 -fa on -ctk q8_0 -ctv q8_0 --jinja --reasoning on --reasoning-format deepseek --reasoning-budget 512 --spec-type ngram-simple`
-- Greedy decoding (temperature 0), the vendor's system prompt ("Think concisely and directly inside `<think>`. Give a clear final answer.").
+- llama.cpp 1.2.0-dev, build 2010 (commit a08d6ab7), CUDA build. Qwen3.5 needs llama.cpp 1.2.0+ for the fused ssm_beta_alpha tensors. Older builds either refuse the file or run slowly.
+- Server flags: -c <ctx> -np 1 -ngl 99 -fa on -ctk q8_0 -ctv q8_0 --jinja --reasoning on --reasoning-format deepseek --reasoning-budget 512 --spec-type ngram-simple
+- Greedy decoding (temperature 0), the vendor's system prompt ("Think concisely and directly inside <think>. Give a clear final answer.").
 
 On the 3060 the build matches the vendor's class of speed. Q4_K_M 4B averaged **93.7 tok/s** decode and **476.6 tok/s** prefill across three coding prompts. The 9B averaged **58.0 tok/s**. IQ3_M reached 107.2 tok/s.
 
@@ -49,25 +49,25 @@ Three findings:
 
 1. **8-bit KV cache costs nothing here.** It is the default in my recipe because it saves memory for context.
 2. **ngram-simple speculative decoding did almost nothing on these prompts.** Acceptance was 18.9% and throughput was flat. It is free to leave on, but do not expect the official flag stack to double your speed; the gains in real work will depend on repeated code and structured output.
-3. **The reasoning budget dial is real.** Setting `--reasoning-budget 0` cuts wall time and does not crash, but lose the internal slots and hard problems get worse. 512 is the right default. The 256 run showed a higher tok/s number only because draft tokens are counted; its wall time was actually 4.03 s vs 3.87 s, so I do not count it as a win.
+3. **The reasoning budget dial is real.** Setting --reasoning-budget 0 cuts wall time and does not crash, but lose the internal slots and hard problems get worse. 512 is the right default. The 256 run showed a higher tok/s number only because draft tokens are counted; its wall time was actually 4.03 s vs 3.87 s, so I do not count it as a win.
 
 A simple copy-paste recipe for the 4B on a 12 GB card:
 
-```bash
+bash
 llama-server -hf SimeronAI/Marlin-4B:Q4_K_M \
   -ngl 99 -c 16384 -fa on -ctk q8_0 -ctv q8_0 \
   --reasoning-format deepseek --reasoning-budget 512 \
   --spec-type ngram-simple --temp 0 \
   -sys "Think concisely and directly inside <think>. Give a clear final answer."
-```
 
-Ollama is one line: `ollama run hf.co/SimeronAI/Marlin-4B --hidethinking`. Use Q4_K_M. The IQ3_M file is smaller and faster on paper, but the coding result below is why I cannot recommend it.
+
+Ollama is one line: ollama run hf.co/SimeronAI/Marlin-4B --hidethinking. Use Q4_K_M. The IQ3_M file is smaller and faster on paper, but the coding result below is why I cannot recommend it.
 
 [image 3: speed_4b: 2.6 GB moving at 94 tok/s — the small model outruns a much larger neighbour.]
 
 ## 256K context fits on a 12 GB card
 
-This is the most impressive part of the release. Starting llama-server with `-c 262144` and an 8-bit KV cache loaded the 4B inside **8.94 GiB of GPU memory**, including the desktop's ~0.5 GiB. That leaves roughly 2.5 GiB free. I ran a three-fact retrieval test at six sizes; every fact was found, with no misses:
+This is the most impressive part of the release. Starting llama-server with -c 262144 and an 8-bit KV cache loaded the 4B inside **8.94 GiB of GPU memory**, including the desktop's ~0.5 GiB. That leaves roughly 2.5 GiB free. I ran a three-fact retrieval test at six sizes; every fact was found, with no misses:
 
 | Prompt tokens | Prefill tok/s | Decode tok/s | Wall | Facts |
 | ---: | ---: | ---: | ---: | --- |
@@ -122,7 +122,7 @@ This is where Marlin makes sense. A 2.6 GB 4B model that picks the right functio
 
 The practical optimisation stack on this card is small: **Flash Attention on, Q4_K_M, 8-bit KV cache, 512-token reasoning budget, ngram-simple drafting, all layers on the GPU**. That is the recipe above. Beyond that, a 2.6 GB dense model leaves little to squeeze: q8 KV is free, speculative ngram was neutral on mixed prompts, and the context window is the only place where the 12 GB card starts to feel the weight (decode drops from 85 tok/s at 3K to 24 tok/s at 236K).
 
-What I did not test: the vendor's custom `k=8` slot path, which needs the `simeronAI/marlin` runtime rather than a GGUF; image/PDF input (the model is text-only); and batching many concurrent requests. The B>1 story is still open, but at 94 tok/s single-stream the 3060 is already fast enough that batching matters less for a personal local model.
+What I did not test: the vendor's custom k=8 slot path, which needs the simeronAI/marlin runtime rather than a GGUF; image/PDF input (the model is text-only); and batching many concurrent requests. The B>1 story is still open, but at 94 tok/s single-stream the 3060 is already fast enough that batching matters less for a personal local model.
 
 [image 7: budget_dial: a bounded reasoning budget — 512 slots is the default, zero makes it shallower and faster.]
 
@@ -132,7 +132,7 @@ What I did not test: the vendor's custom `k=8` slot path, which needs the `simer
 - **IQ3_M is not a quality-preserving quant** on this model. It buys 13 tok/s and loses 26 codebench points.
 - **The 4B headline is k=8.** Standard GGUF is k=1 and scores lower; the 64.8% vendor drop-in mean is the right reference, not 66.0%.
 - **Long context is slow at the top.** 236K tokens worked 3/3, but one request took 192 seconds. Use it as a retrieval engine, not a chat window.
-- **9B reasons less than 4B.** On the speed prompts the 9B produced no `<think>` text at all; the 4B did. That appears to be how the 9B was trained, not a parsing bug.
+- **9B reasons less than 4B.** On the speed prompts the 9B produced no <think> text at all; the 4B did. That appears to be how the 9B was trained, not a parsing bug.
 - **Small ecosystem.** One day old at the time of testing; tooling is llama.cpp/Ollama/LM Studio/vLLM, and the custom slot runtime is a separate project.
 
 [image 8: limits: the coding wall — a narrow gap the 4B cannot fit through.]
@@ -141,6 +141,6 @@ What I did not test: the vendor's custom `k=8` slot path, which needs the `simer
 
 Marlin-4B is a brilliant **2.6 GB speed-and-context model**: **94 tok/s**, **256K context on a 12 GB 3060**, **86% tool accuracy**, and a short-reply style that makes agent loops feel instant. The 9B is the better model when you can spend 5.3 GB: **92% tools**, **43.5% codebench**. Neither is a coding replacement for a larger thinking model — and the IQ3_M file is a trap for anything beyond raw speed.
 
-If you want the full data, scripts and the exact llama.cpp command, they are in the repo: [github.com/1313hati/marlin3060](https://github.com/1313hati/marlin3060). Marlin is Apache 2.0; the model is from SimeronAI; the numbers here are from one RTX 3060, one afternoon, and the same 46 codebench problems I use for every model.
+If you want the full data, scripts and the exact llama.cpp command, they are in the repo: **https://github.com/1313hati/marlin3060**. Marlin is Apache 2.0; the model is from SimeronAI; the numbers here are from one RTX 3060, one afternoon, and the same 46 codebench problems I use for every model.
 
 *Tested by Valentyn — 30 December 2026.*
