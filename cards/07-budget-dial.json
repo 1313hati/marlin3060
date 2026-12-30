@@ -1,0 +1,30 @@
+{
+ "kind": "photo",
+ "no": "07",
+ "topic": "reasoning budget",
+ "hardware": "RTX 3060 12 GB",
+ "photo": "photos/budget_dial.jpg",
+ "veil": "left",
+ "scheme": "dark",
+ "accent": "#16C47F",
+ "title": "Keep the [512 budget.]",
+ "lede": "Budget 0 cuts wall time by 21% but makes answers shallow. Budget 256 looked faster in tok/s only because drafted tokens are counted; wall time was slower.",
+ "meta": [
+  [
+   "Budget 512",
+   "93.7 tok/s \u00b7 3.87 s"
+  ],
+  [
+   "Budget 0",
+   "96.7 tok/s \u00b7 2.94 s"
+  ],
+  [
+   "Budget 256",
+   "114.6 tok/s* \u00b7 4.03 s"
+  ],
+  [
+   "Verdict",
+   "512 is the default"
+  ]
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "kind": "photo",
+ "no": "03",
+ "topic": "decode speed",
+ "hardware": "RTX 3060 12 GB",
+ "photo": "photos/speed_4b.jpg",
+ "veil": "left",
+ "scheme": "dark",
+ "accent": "#16C47F",
+ "title": "94 tok/s [on 12 GB.]",
+ "lede": "Q4_K_M 4B: 93.7 tok/s decode, 477 tok/s prefill. 8-bit KV cache is free; ngram-simple drafting gave only 19% acceptance and no wall-time win on mixed prompts.",
+ "meta": [
+  [
+   "4B Q4 recipe",
+   "93.7 tok/s"
+  ],
+  [
+   "4B Q4 no spec",
+   "94.2 tok/s"
+  ],
+  [
+   "4B IQ3_M",
+   "107.2 tok/s"
+  ],
+  [
+   "9B Q4",
+   "58.0 tok/s"
+  ],
+  [
+   "ngram draft acc",
+   "18.9%"
+  ]
+ ]
+}

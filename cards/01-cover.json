@@ -1,0 +1,37 @@
+{
+ "kind": "photo",
+ "cover": true,
+ "no": "00",
+ "topic": "marlin-4b / 9b \u00b7 12 gb",
+ "hardware": "RTX 3060 12 GB \u00b7 24 GB RAM",
+ "photo": "photos/hero_marlin.jpg",
+ "veil": "left",
+ "scheme": "dark",
+ "accent": "#16C47F",
+ "title": "Fast, huge [context,] weak [coder.]",
+ "lede": "Marlin-4B and Marlin-9B on one 12 GB 3060: 94 tok/s, 256K context, 86\u201392% tool accuracy, and a 35\u201344% coding score.",
+ "big": [
+  [
+   "94",
+   "tok/s",
+   "Marlin-4B Q4"
+  ],
+  [
+   "256",
+   "K",
+   "context on 12 GB"
+  ],
+  [
+   "86%",
+   "",
+   "50-case tools \u00b7 4B"
+  ],
+  [
+   "34.8%",
+   "",
+   "own 46-problem codebench"
+  ]
+ ],
+ "bigSize": 48,
+ "foot": "2.6 GB Q4 \u00b7 236K tokens tested 3/3 \u00b7 IQ3 collapses on code"
+}

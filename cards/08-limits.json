@@ -1,0 +1,34 @@
+{
+ "kind": "photo",
+ "no": "08",
+ "topic": "honest limits",
+ "hardware": "RTX 3060 12 GB",
+ "photo": "photos/limits.jpg",
+ "veil": "left",
+ "scheme": "dark",
+ "accent": "#16C47F",
+ "title": "A fast model, [with limits.]",
+ "lede": "Great at speed and context, weak at code, and IQ3_M is not a quality-preserving quant. The 4B headline uses a custom k=8 slot path; standard GGUF is k=1.",
+ "meta": [
+  [
+   "Coding",
+   "34.8% / 43.5%"
+  ],
+  [
+   "IQ3_M coding",
+   "8.7%"
+  ],
+  [
+   "k=8 path",
+   "not tested in GGUF"
+  ],
+  [
+   "236K wall",
+   "192 s"
+  ],
+  [
+   "Best use",
+   "retrieval \u00b7 routing \u00b7 tools"
+  ]
+ ]
+}

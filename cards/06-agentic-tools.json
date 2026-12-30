@@ -1,0 +1,30 @@
+{
+ "kind": "photo",
+ "no": "06",
+ "topic": "50-case tool suite",
+ "hardware": "right tool \u00b7 exact args",
+ "photo": "photos/agentic_tools.jpg",
+ "veil": "left",
+ "scheme": "dark",
+ "accent": "#16C47F",
+ "title": "92% tool [accuracy.]",
+ "lede": "Marlin-9B gets 46 of 50 tool cases right, Marlin-4B 43 of 50. This is where a 2.6 GB model earns its place: routing, extraction, small agents.",
+ "meta": [
+  [
+   "Marlin-4B Q4",
+   "86.0% (43/50)"
+  ],
+  [
+   "Marlin-9B Q4",
+   "92.0% (46/50)"
+  ],
+  [
+   "Marlin-4B IQ3_M",
+   "60.0% (30/50)"
+  ],
+  [
+   "Qwen4-35B think",
+   "98.0% (49/50)"
+  ]
+ ]
+}
