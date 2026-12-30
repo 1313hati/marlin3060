@@ -325,7 +325,7 @@
   },
   {
    "type": "p",
-   "text": "If you want the full data, scripts and the exact llama.cpp command, they are in the repo: [github.com/1313hati/marlin-3060](https://github.com/1313hati/marlin-3060). Marlin is Apache 2.0; the model is from SimeronAI; the numbers here are from one RTX 3060, one afternoon, and the same 46 codebench problems I use for every model."
+   "text": "If you want the full data, scripts and the exact llama.cpp command, they are in the repo: [github.com/1313hati/marlin3060](https://github.com/1313hati/marlin3060). Marlin is Apache 2.0; the model is from SimeronAI; the numbers here are from one RTX 3060, one afternoon, and the same 46 codebench problems I use for every model."
   },
   {
    "type": "p",

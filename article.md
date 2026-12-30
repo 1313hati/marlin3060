@@ -141,6 +141,6 @@ What I did not test: the vendor's custom `k=8` slot path, which needs the `simer
 
 Marlin-4B is a brilliant **2.6 GB speed-and-context model**: **94 tok/s**, **256K context on a 12 GB 3060**, **86% tool accuracy**, and a short-reply style that makes agent loops feel instant. The 9B is the better model when you can spend 5.3 GB: **92% tools**, **43.5% codebench**. Neither is a coding replacement for a larger thinking model — and the IQ3_M file is a trap for anything beyond raw speed.
 
-If you want the full data, scripts and the exact llama.cpp command, they are in the repo: [github.com/1313hati/marlin-3060](https://github.com/1313hati/marlin-3060). Marlin is Apache 2.0; the model is from SimeronAI; the numbers here are from one RTX 3060, one afternoon, and the same 46 codebench problems I use for every model.
+If you want the full data, scripts and the exact llama.cpp command, they are in the repo: [github.com/1313hati/marlin3060](https://github.com/1313hati/marlin3060). Marlin is Apache 2.0; the model is from SimeronAI; the numbers here are from one RTX 3060, one afternoon, and the same 46 codebench problems I use for every model.
 
 *Tested by Valentyn — 30 December 2026.*
